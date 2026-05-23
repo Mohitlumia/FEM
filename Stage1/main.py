@@ -6,12 +6,12 @@ import numpy as np
 A = 1 # cross-sectional area
 E = 1 # Young's modulus
 
-# define 1D Beam element
+# define 1D bar element
 
 e = np.array([0,1])
 L = e[1]-e[0] # length of the element
 
-# stifness metrix of 1D beam element
+# stifness metrix of 1D bar element
 
 K = A*E/L * np.array([[1,-1],[-1,1]])
 
