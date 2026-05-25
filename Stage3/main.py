@@ -9,10 +9,12 @@ from reduced_method import ReducedSystem
 
 # Define domain
 length = 10.0
-test_elements = np.array([1,100])
+test_elements = np.array([1,2,10,100])
 
-# last node displacement
-ln_displacement = []
+# last node displacement, stain and stress for each test case
+displacement = []
+strain = []
+stress = []
 
 # Create mesh in domain of given number of elements
 
@@ -31,6 +33,20 @@ for num_elements in test_elements:
     # Solve system of equations using reduced method
     reduced_system = ReducedSystem(mesh.K_global, bc)
     reduced_system.solve()
-    ln_displacement.append(reduced_system.U_full[-1])
 
-print("Last node displacements:", ln_displacement)
+    # Calculate Strain and Stress
+    u1 = reduced_system.U_full[-2]
+    u2 = reduced_system.U_full[-1]
+
+    strain_ = 1 - (u2-u1)/(length/num_elements)
+    stress_ = strain # Assuming Young's modulus of 1 for simplicity
+
+    displacement.append([u1, u2])
+    strain.append(strain_)
+    stress.append(stress_)
+
+    
+print("Displacement at last node for each test case:", displacement)
+print("Strain for each test case:", strain)
+print("Stress for each test case:", stress)
+
