@@ -14,14 +14,14 @@ class BarMesh1D:
     
     def create_mesh(self):
         # Create nodal coordinates
-        nodes = np.linspace(0,self.length,self.number_of_elements+1)
+        self.nodes = np.linspace(0,self.length,self.number_of_elements+1)
 
         # Create elements and add to global stiffness matrix
         for i in range(self.number_of_elements):
 
             # create nodes
-            node1 = BarNode1D(x=nodes[i],id=i)
-            node2 = BarNode1D(x=nodes[i+1],id=i+1)
+            node1 = BarNode1D(x=self.nodes[i],id=i)
+            node2 = BarNode1D(x=self.nodes[i+1],id=i+1)
 
             # create elements
             element = BarElement1D(node1,node2)
